@@ -39,14 +39,11 @@ async function incrementCounter() {
 
 onMounted(() => {
   loadCounter();
-  const downloadLink = document.getElementById('download-link');
-  if (downloadLink) {
-    downloadLink.addEventListener('click', incrementCounter);
-  }
+  document.querySelectorAll('.download-link').forEach((link) => {
+    link.addEventListener('click', incrementCounter);
+  });
 });
 
-
-  
 const people = {
   lead: [
     { name: "MikeCZ", role: "Vedení projektu"}
@@ -100,18 +97,49 @@ Na překladu se podílejí následující lidé:
 cesta: Progressbar95\Resources\international\en <br />
 
 ## Ke stažení
-<div class="download-block">
-  <a href="https://www.dropbox.com/scl/fi/wy3jpyxcydhk2s54lnav6/Progressbar95-Czech.7z?rlkey=6z5xn804mbv34d9twaybag005&st=kiy44c24&dl=1" download id="download-link" target="_blank" class="download-button">Stáhnout</a>
-  <div class="download-divider"></div>
-  <div class="download-count" v-text="downloadCount"></div>
+<div class="download-list">
+  <div class="download-item">
+    <div class="download-block">
+      <a href="DOPLNIT_DROPBOX_ODKAZ_NA_INSTALATOR" download target="_blank" rel="noopener noreferrer" class="download-button download-link">Stáhnout instalátor</a>
+      <div class="download-divider"></div>
+      <div class="download-count" v-text="downloadCount"></div>
+    </div>
+    <div class="download-caption">Název_instalátoru.exe · velikost souboru</div>
+  </div>
+
+  <div class="download-item">
+    <div class="download-block">
+      <a href="DOPLNIT_DROPBOX_ODKAZ_NA_ZIP" download target="_blank" rel="noopener noreferrer" class="download-button download-link">Stáhnout ZIP</a>
+      <div class="download-divider"></div>
+      <div class="download-count" v-text="downloadCount"></div>
+    </div>
+    <div class="download-caption">Název_archivu.zip · ZIP · velikost souboru</div>
+  </div>
 </div>
 
 <el-divider />
 
-
-
 <style>
-  .download-block {
+.download-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.download-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.download-caption {
+  color: #b8c2d1;
+  font-size: 1rem;
+}
+
+.download-block {
   height: 45px;
   display: inline-flex; /* Flexbox pro zarovnání vedle sebe */
   align-items: center; /* Vertikální zarovnání */
@@ -155,7 +183,7 @@ cesta: Progressbar95\Resources\international\en <br />
   user-select: none; /* Zákaz označení textu */
 }
 
-#download-link {
+.download-link {
   color: rgba(255, 255, 245, 0.86);
   text-decoration: none;
 }
@@ -165,10 +193,4 @@ svg.svgicons {
     position: relative;
     bottom: 5px;
 }
-
 </style>
-
-
-
-
-
